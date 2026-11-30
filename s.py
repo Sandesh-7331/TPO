@@ -1,4 +1,4 @@
-'''import math
+import math
 
 class Person:
     def __init__(self, name, age):
@@ -58,7 +58,7 @@ c2.showInfo()
 c3.showInfo()
 c4.showInfo()
 c5.showInfo()
-'''
+
 
 class Bank:
      def __init__(self, account_number, balance):
