@@ -1,3 +1,4 @@
+#Employee code based on oop concept
 class Employee:
     def __init__(self,emp_id, emp_name, emp_salary,emp_dept):
         self.emp_id=emp_id
