@@ -124,5 +124,3 @@ c2.show_info()
 c3.show_info()
 c4.show_info()
 c5.show_info()
-
-    
