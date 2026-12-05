@@ -16,3 +16,4 @@ data = {
 
 customer = Customer(**data)
 print(customer.address.city)
+
