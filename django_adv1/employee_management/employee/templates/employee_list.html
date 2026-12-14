@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employees</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: #f4f6f9; color: #212529; }
+        nav { background: #1e293b; padding: 14px 0; margin-bottom: 30px; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        .nav-flex { display: flex; align-items: center; gap: 24px; }
+        .brand { color: #fff; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+        .nav-link { color: #cbd5e1; text-decoration: none; font-size: 0.95rem; }
+        .nav-link.active, .nav-link:hover { color: #fff; font-weight: 600; }
+        .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .btn { display: inline-block; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; }
+        .btn-primary { background: #2563eb; color: #fff; }
+        .btn-primary:hover { background: #1d4ed8; }
+        .btn-outline { border: 1px solid #2563eb; color: #2563eb; padding: 5px 12px; font-size: 0.85rem; }
+        .btn-outline:hover { background: #2563eb; color: #fff; }
+        .card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: #f8fafc; padding: 14px 20px; font-size: 0.85rem; text-transform: uppercase; color: #64748b; border-bottom: 1px solid #e2e8f0; }
+        td { padding: 14px 20px; border-bottom: 1px solid #f1f5f9; }
+        tr:hover { background: #f8fafc; }
+        .badge { background: #e2e8f0; color: #334155; padding: 4px 10px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; }
+        .empty { text-align: center; padding: 32px; color: #64748b; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="container nav-flex">
+        <a class="brand" href="{% url 'employee_list' %}">HR Portal</a>
+        <a class="nav-link active" href="{% url 'employee_list' %}">Employees</a>
+        <a class="nav-link" href="{% url 'department_list' %}">Departments</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="header-row">
+        <h2>Employees</h2>
+        <a href="{% url 'add_employee' %}" class="btn btn-primary">+ Add Employee</a>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Experience</th>
+                    <th style="text-align: right;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in employees %}
+                <tr>
+                    <td><strong><a href="{% url 'employee_details' emp.pk %}" style="color: #0f172a; text-decoration: none;">{{ emp.emp_name }}</a></strong></td>
+                    <td><span class="badge">{{ emp.department.dept_name }}</span></td>
+                    <td>{{ emp.emp_experience }} yrs</td>
+                    <td style="text-align: right;">
+                        <a href="{% url 'employee_details' emp.pk %}" class="btn btn-outline">View Details</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="empty">No employees added yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

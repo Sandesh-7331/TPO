@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ employee.emp_name }} - Details</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: #f4f6f9; color: #212529; padding: 40px 20px; }
+        .card { max-width: 500px; margin: 0 auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); overflow: hidden; }
+        .card-header { background: #1e293b; color: #fff; padding: 18px 24px; font-size: 1.25rem; font-weight: 700; }
+        .card-body { padding: 24px; }
+        .row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
+        .label { color: #64748b; }
+        .value { font-weight: 600; }
+        .btn-back { display: block; text-align: center; margin-top: 24px; padding: 10px; border: 1px solid #1e293b; color: #1e293b; border-radius: 6px; text-decoration: none; font-weight: 600; }
+        .btn-back:hover { background: #1e293b; color: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="card-header">{{ employee.emp_name }}</div>
+    <div class="card-body">
+        <div class="row">
+            <span class="label">Department</span>
+            <span class="value">{{ employee.department.dept_name }}</span>
+        </div>
+        <div class="row">
+            <span class="label">Salary</span>
+            <span class="value">₹{{ employee.emp_salary }}</span>
+        </div>
+        <div class="row" style="border-bottom: none;">
+            <span class="label">Experience</span>
+            <span class="value">{{ employee.emp_experience }} years</span>
+        </div>
+        <a href="{% url 'employee_list' %}" class="btn-back">← Back to Employees</a>
+    </div>
+</div>
+
+</body>
+</html>
